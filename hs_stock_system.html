@@ -1,0 +1,451 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="id"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Sistem Manajemen Stok HS - MacBook Local&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Library Dependencies --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PDF Generation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Firebase SDKs (Compat mode for easier CDN usage) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://www.gstatic.com/firebasejs/11.1.0/firebase-app-compat.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://www.gstatic.com/firebasejs/11.1.0/firebase-auth-compat.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore-compat.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Chosen Palette: Slate &amp; Blue for Professional Logistics UI --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Application Structure Plan:<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">         </span>Aplikasi ini dirancang sebagai SPA (Single Page Application) dengan sistem navigasi sidebar.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">         </span>Struktur data menggunakan objek state React untuk mengelola inventaris di 8 gudang secara real-time.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">         </span>Sinkronisasi Cloud menggunakan Firebase Firestore untuk memastikan data permanen di MacBook.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Visualization &amp; Content Choices:<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">         </span>- Data Toko: Menampilkan pilihan cabang spesifik berdasarkan gudang asal tanpa kata "Basmalah".</p>
+<p class="p1"><span class="Apple-converted-space">         </span>- Status Stok: Menggunakan indikator warna (merah untuk stok rendah &lt; 100).</p>
+<p class="p1"><span class="Apple-converted-space">         </span>- Ekspor PDF: Menggunakan jsPDF-AutoTable untuk laporan logistik formal.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. Icons provided by Lucide. --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.custom-scroll::-webkit-scrollbar { width: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.loading-overlay {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; top: 0; left: 0; right: 0; bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255,255,255,0.9); display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center; justify-content: center; z-index: 1000;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-slate-50 text-slate-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useEffect, useMemo } = React;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Firebase Initializer</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const apiKey = ""; // Disertakan otomatis oleh environment</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const firebaseConfig = JSON.parse(__firebase_config);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const appId = typeof __app_id !== 'undefined' ? __app_id : 'hs-logistik-macbook';</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>firebase.initializeApp(firebaseConfig);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const auth = firebase.auth();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const db = firebase.firestore();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Constants</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const WAREHOUSES = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Gudang Utama", "Jember", "Banyuwangi", "Situbondo",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Bondowoso", "Lumajang", "Probolinggo Barat", "Probolinggo Timur"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const BASMALAH_STORES = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Banyuwangi": ["Cabang Glenmore", "Cabang Muncar", "Cabang Kalibaru", "Cabang Genteng", "Cabang Bajulmati", "Cabang Purwoharjo", "Cabang Wongsorejo", "Cabang Kalibaru Wetan"],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Jember": ["Cabang Pakusari", "Cabang Cumedak", "Cabang Sempolan", "Cabang Ajung", "Cabang Gambirono", "Cabang Batu Urep", "Cabang Jenggawah", "Cabang Arjasa", "Cabang Mumbulsari", "Cabang Umbulsari", "Cabang Kasiyan", "Cabang Bangsalsari", "Cabang Jombang JBR", "Cabang Gumukmas", "Cabang Tanggul Jbr", "Cabang Curahmalang", "Cabang Kencong"],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Situbondo": ["Cabang Sumberanyar", "Cabang Bungatan", "Cabang Kapongan", "Cabang Jangkar", "Cabang Olean", "Cabang Mangaran", "Cabang Kalianget", "Cabang Asembagus", "Cabang Panarukan", "Cabang Bungatan 02", "Cabang Panji", "Cabang Panji 02", "Cabang Wringin Anom", "Cabang Buduan"],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Bondowoso": ["Cabang Koncer", "Cabang Tenggarang", "Cabang Cermee", "Cabang Tamanan", "Cabang Sukosari", "Cabang Sukosari BP", "Cabang Wringin", "Cabang Pujer", "Cabang Dadapan", "Cabang Prajekan", "Cabang Maesan", "Cabang Curahdami", "Cabang Blindungan", "Cabang Tegal Ampel"],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Lumajang": ["Cabang Ranuyoso", "Cabang Wates Wetan", "Cabang Jarit", "Cabang Kunir", "Cabang Tekung", "Cabang Randuagung", "Cabang Munder", "Cabang Sukodono", "Cabang Tukum", "Cabang Tempeh", "Cabang Klakah", "Cabang Candipuro", "Cabang Jatigono", "Cabang Grenjeng", "Cabang Citrodiwangsan", "Cabang Labruk Kidul", "Cabang Kedungjajang"],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Probolinggo Barat": ["Cabang Sebaung", "Cabang Bantaran", "Cabang Tongas", "Cabang Semampir", "Cabang Sumberasih", "Cabang Klaseman"],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Probolinggo Timur": ["Cabang Kotaanyar", "Cabang Besuk", "Cabang Paiton 1", "Cabang Paiton 2", "Cabang Kerpangan", "Cabang Pakuniran", "Cabang Maron", "Cabang Condong", "Cabang Wangkal"],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Gudang Utama": ["Pasokan Pusat"]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const PRODUCTS = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"HS FILTER 12", "HS MILD PURPLE ICE 16", "HS MILD MANGO ICE 16", "HS MILD ORIGINAL 16",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"HS SLIM ORIGINAL 20", "HS SLIM MENTHOL 20", "HS SLIM FRESH MINT 20", "HS SLIM PURPLE MINT 20",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"HS BOLD 20", "HS Kretek"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Icon = ({ name, size = 20, className = "" }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; { lucide.createIcons(); }, [name]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return &lt;i data-lucide={name} className={className} style={{ width: size, height: size }}&gt;&lt;/i&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const App = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [user, setUser] = useState(null);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [loading, setLoading] = useState(true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [activeTab, setActiveTab] = useState('dashboard');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [searchQuery, setSearchQuery] = useState('');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const today = new Date().toISOString().split('T')[0];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [inventory, setInventory] = useState({});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [transactions, setTransactions] = useState([]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [bulkData, setBulkData] = useState({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>from: WAREHOUSES[1],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>to: WAREHOUSES[2],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>targetStore: "",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>shippingDate: today,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>quantities: PRODUCTS.reduce((acc, curr) =&gt; ({ ...acc, [curr]: "" }), {})</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Auth Logic (Rule 3)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const initAuth = async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (typeof __initial_auth_token !== 'undefined' &amp;&amp; __initial_auth_token) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>await auth.signInWithCustomToken(__initial_auth_token);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>await auth.signInAnonymously();</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>console.error("Auth Error", err);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initAuth();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const unsubscribe = auth.onAuthStateChanged(u =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setUser(u);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (!u) setLoading(false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return () =&gt; unsubscribe();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, []);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Data Listener (Rule 1)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!user) return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setLoading(true);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Listener Stok</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const invRef = db.doc(`artifacts/${appId}/public/data/inventory/current_state`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const unsubInv = invRef.onSnapshot(doc =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (doc.exists) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>setInventory(doc.data().state);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const initial = {};</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>WAREHOUSES.forEach(wh =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>initial[wh] = {};</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>PRODUCTS.forEach(prod =&gt; { initial[wh][prod] = 2000; });</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>invRef.set({ state: initial });</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, () =&gt; setLoading(false));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Listener Transaksi (Rule 2: sorting in memory)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const transRef = db.collection(`artifacts/${appId}/public/data/transactions`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const unsubTrans = transRef.onSnapshot(snapshot =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const list = snapshot.docs.map(d =&gt; ({ id: d.id, ...d.data() }));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>list.sort((a, b) =&gt; b.timestamp_raw - a.timestamp_raw);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTransactions(list);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setLoading(false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, () =&gt; setLoading(false));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return () =&gt; { unsubInv(); unsubTrans(); };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, [user]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (activeTab === 'sales') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const stores = BASMALAH_STORES[bulkData.from] || [];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setBulkData(prev =&gt; ({ ...prev, targetStore: stores[0] || "Customer Umum" }));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, [bulkData.from, activeTab]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleQtyChange = (product, value) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setBulkData(prev =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>...prev,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>quantities: { ...prev.quantities, [product]: value }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const exportPDF = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (transactions.length === 0) return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const { jsPDF } = window.jspdf;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const doc = new jsPDF({ orientation: 'landscape' });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(16);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text("Laporan Logistik &amp; Penjualan HS FILTER", 14, 20);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 28);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const tableData = transactions.map(t =&gt; [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>t.date, t.timestamp, t.type, t.product, t.qty, t.from, t.to</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.autoTable({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>head: [["Tanggal", "Jam", "Tipe", "Produk", "Qty", "Asal", "Tujuan"]],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: tableData,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>startY: 35,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>theme: 'grid',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>headStyles: { fillColor: [30, 41, 59] }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.save(`Laporan_HS_${today}.pdf`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleBulkTransaction = async (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!user) return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const type = activeTab === 'sales' ? 'SALE' : 'TRANSFER';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const { from, to, targetStore, quantities, shippingDate } = bulkData;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const items = Object.entries(quantities)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.filter(([_, q]) =&gt; parseInt(q) &gt; 0)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.map(([p, q]) =&gt; ({ product: p, qty: parseInt(q) }));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (items.length === 0) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let newInv = JSON.parse(JSON.stringify(inventory));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const batch = db.batch();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (const item of items) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (newInv[from][item.product] &lt; item.qty) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>alert(`Stok ${item.product} tidak cukup!`);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const transRef = db.collection(`artifacts/${appId}/public/data/transactions`).doc();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>batch.set(transRef, {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>date: shippingDate,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>timestamp: timeStr,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>timestamp_raw: now.getTime(),</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>type,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>product: item.product,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>qty: item.qty,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>from,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>to: type === 'SALE' ? targetStore : to</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>newInv[from][item.product] -= item.qty;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (type === 'TRANSFER') newInv[to][item.product] += item.qty;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>batch.set(db.doc(`artifacts/${appId}/public/data/inventory/current_state`), { state: newInv });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>await batch.commit();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setBulkData(prev =&gt; ({ ...prev, quantities: PRODUCTS.reduce((a, c) =&gt; ({ ...a, [c]: "" }), {}) }));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("Transaksi tersimpan di Cloud!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleDelete = async (id) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!confirm("Hapus transaksi? Stok akan dikembalikan otomatis.")) return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const trans = transactions.find(t =&gt; t.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let newInv = JSON.parse(JSON.stringify(inventory));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>newInv[trans.from][trans.product] += trans.qty;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (trans.type === 'TRANSFER') newInv[trans.to][trans.product] -= trans.qty;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const batch = db.batch();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>batch.delete(db.doc(`artifacts/${appId}/public/data/transactions/${id}`));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>batch.set(db.doc(`artifacts/${appId}/public/data/inventory/current_state`), { state: newInv });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>await batch.commit();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filteredProducts = PRODUCTS.filter(p =&gt; p.toLowerCase().includes(searchQuery.toLowerCase()));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (loading &amp;&amp; transactions.length === 0) return &lt;div className="loading-overlay"&gt;&lt;p className="font-bold text-slate-400 animate-pulse"&gt;Menghubungkan ke Cloud MacBook...&lt;/p&gt;&lt;/div&gt;;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="flex h-screen overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;aside className="w-64 bg-slate-900 text-white flex flex-col flex-shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="p-6 border-b border-slate-800 flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="bg-blue-600 p-2 rounded-lg"&gt;&lt;Icon name="package" size={24} /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h1 className="font-bold text-lg tracking-tight"&gt;HS LOGISTIK&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;nav className="flex-1 py-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{[</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{ id: 'dashboard', icon: 'layout-dashboard', label: 'Dashboard' },</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{ id: 'inventory', icon: 'package', label: 'Stok Barang' },</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{ id: 'sales', icon: 'shopping-cart', label: 'Penjualan' },</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{ id: 'shipping', icon: 'truck', label: 'Pengiriman' },</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{ id: 'history', icon: 'history', label: 'Riwayat' },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>].map(item =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button key={item.id} onClick={() =&gt; setActiveTab(item.id)} className={`w-full flex items-center gap-3 px-6 py-3 text-left ${activeTab === item.id ? 'bg-blue-600 font-bold' : 'text-slate-400 hover:text-white'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;Icon name={item.icon} size={18} /&gt; &lt;span className="text-sm"&gt;{item.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/aside&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;main className="flex-1 flex flex-col overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;header className="bg-white border-b px-8 py-4 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 className="text-xl font-bold text-slate-800 capitalize"&gt;{activeTab}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p className="text-[10px] text-emerald-500 font-bold uppercase tracking-widest flex items-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"&gt;&lt;/span&gt; Cloud Connected</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{activeTab === 'history' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onClick={exportPDF} className="bg-red-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-red-700"&gt;Ekspor PDF&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;Icon name="search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="text" placeholder="Cari..." value={searchQuery} onChange={e =&gt; setSearchQuery(e.target.value)} className="pl-10 pr-4 py-2 bg-slate-100 rounded-lg text-sm w-64 outline-none" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="flex-1 overflow-y-auto p-8 custom-scroll"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{activeTab === 'dashboard' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="grid grid-cols-4 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="bg-white p-5 rounded-xl border flex items-center gap-4 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="bg-blue-100 p-3 rounded-full text-blue-600"&gt;&lt;Icon name="package" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div&gt;&lt;p className="text-xs text-slate-500 font-bold"&gt;GUDANG&lt;/p&gt;&lt;p className="text-2xl font-bold"&gt;8&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="bg-white p-5 rounded-xl border flex items-center gap-4 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="bg-emerald-100 p-3 rounded-full text-emerald-600"&gt;&lt;Icon name="shopping-cart" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div&gt;&lt;p className="text-xs text-slate-500 font-bold"&gt;SALES&lt;/p&gt;&lt;p className="text-2xl font-bold"&gt;{transactions.filter(t =&gt; t.type === 'SALE').length}&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="bg-white p-5 rounded-xl border flex items-center gap-4 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="bg-amber-100 p-3 rounded-full text-amber-600"&gt;&lt;Icon name="truck" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div&gt;&lt;p className="text-xs text-slate-500 font-bold"&gt;TRANSIT&lt;/p&gt;&lt;p className="text-2xl font-bold"&gt;{transactions.filter(t =&gt; t.type === 'TRANSFER').length}&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="bg-white p-5 rounded-xl border flex items-center gap-4 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="bg-indigo-100 p-3 rounded-full text-indigo-600"&gt;&lt;Icon name="store" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div&gt;&lt;p className="text-xs text-slate-500 font-bold"&gt;TOKO&lt;/p&gt;&lt;p className="text-2xl font-bold"&gt;89+&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="bg-white rounded-xl border shadow-sm overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="px-6 py-4 border-b bg-slate-50/50 font-bold text-sm"&gt;Status Stok Real-Time&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="overflow-x-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;table className="w-full text-sm text-left border-collapse"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;thead className="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;th className="px-6 py-4 sticky left-0 bg-slate-50 border-r"&gt;Produk&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>{WAREHOUSES.map(wh =&gt; &lt;th key={wh} className="px-4 py-4 text-center min-w-[110px]"&gt;{wh}&lt;/th&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;tbody className="divide-y"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>{filteredProducts.map(prod =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;tr key={prod} className="hover:bg-slate-50 group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;td className="px-6 py-3 font-semibold sticky left-0 bg-white group-hover:bg-slate-50 border-r text-xs"&gt;{prod}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>{WAREHOUSES.map(wh =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>&lt;td key={wh} className="px-4 py-3 text-center border-r"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                    </span>&lt;span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${inventory[wh]?.[prod] &lt; 100 ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-slate-600'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                        </span>{inventory[wh]?.[prod]?.toLocaleString() || 0}</p>
+<p class="p1"><span class="Apple-converted-space">                                                                    </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{(activeTab === 'sales' || activeTab === 'shipping') &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white rounded-xl border p-8 max-w-4xl mx-auto shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="grid grid-cols-3 gap-6 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;label className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter"&gt;Gudang Asal&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;select className="w-full p-2 border rounded-lg bg-slate-50 text-sm outline-none focus:ring-2 focus:ring-blue-500" value={bulkData.from} onChange={e =&gt; setBulkData({...bulkData, from: e.target.value})}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>{WAREHOUSES.map(w =&gt; &lt;option key={w} value={w}&gt;{w}&lt;/option&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;label className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter"&gt;{activeTab === 'sales' ? 'Tujuan Cabang' : 'Gudang Tujuan'}&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>{activeTab === 'sales' ? (</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;select className="w-full p-2 border rounded-lg bg-white text-sm outline-none focus:ring-2 focus:ring-emerald-500" value={bulkData.targetStore} onChange={e =&gt; setBulkData({...bulkData, targetStore: e.target.value})}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>{(BASMALAH_STORES[bulkData.from] || ["Umum"]).map(s =&gt; &lt;option key={s} value={s}&gt;{s}&lt;/option&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;select className="w-full p-2 border rounded-lg bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" value={bulkData.to} onChange={e =&gt; setBulkData({...bulkData, to: e.target.value})}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>{WAREHOUSES.filter(w =&gt; w !== bulkData.from).map(w =&gt; &lt;option key={w} value={w}&gt;{w}&lt;/option&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;label className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter"&gt;Tanggal&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input type="date" className="w-full p-2 border rounded-lg bg-slate-50 text-sm outline-none focus:ring-2 focus:ring-blue-500" value={bulkData.shippingDate} onChange={e =&gt; setBulkData({...bulkData, shippingDate: e.target.value})} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="border rounded-xl overflow-hidden mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;table className="w-full text-sm text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;thead className="bg-slate-50 text-[10px] font-bold text-slate-400 uppercase"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;tr&gt;&lt;th className="px-6 py-3"&gt;Produk&lt;/th&gt;&lt;th className="px-6 py-3 text-center"&gt;Stok&lt;/th&gt;&lt;th className="px-6 py-3 text-right"&gt;Jumlah&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;tbody className="divide-y"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>{filteredProducts.map(prod =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;tr key={prod}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-3 font-medium text-slate-700"&gt;{prod}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-3 text-center font-mono text-slate-400"&gt;{inventory[bulkData.from]?.[prod] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-3 text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;input type="number" min="0" className="w-24 p-2 border rounded-lg text-right text-sm outline-none focus:ring-2 focus:ring-blue-500" placeholder="0" value={bulkData.quantities[prod]} onChange={e =&gt; handleQtyChange(prod, e.target.value)} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="flex justify-end"&gt;&lt;button onClick={handleBulkTransaction} className={`px-10 py-3 rounded-lg font-bold text-white shadow-lg transition-all active:scale-95 ${activeTab === 'sales' ? 'bg-emerald-600 shadow-emerald-100' : 'bg-blue-600 shadow-blue-100'}`}&gt;Simpan ke Cloud&lt;/button&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{activeTab === 'history' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white rounded-xl border shadow-sm overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="px-6 py-4 border-b bg-slate-50/50 flex justify-between items-center font-bold text-sm"&gt;Riwayat Pergerakan Barang&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="overflow-x-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;table className="w-full text-sm text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;thead className="bg-slate-50 text-[10px] font-bold text-slate-400 uppercase"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;tr&gt;&lt;th className="px-6 py-4"&gt;Waktu&lt;/th&gt;&lt;th className="px-6 py-4"&gt;Tipe&lt;/th&gt;&lt;th className="px-6 py-4"&gt;Produk&lt;/th&gt;&lt;th className="px-6 py-4"&gt;Qty&lt;/th&gt;&lt;th className="px-6 py-4"&gt;Rute&lt;/th&gt;&lt;th className="px-6 py-4 text-center"&gt;Aksi&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;tbody className="divide-y divide-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>{transactions.map(t =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;tr key={t.id} className="hover:bg-slate-50 group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-4 whitespace-nowrap text-xs"&gt;&lt;div className="font-bold"&gt;{t.date}&lt;/div&gt;&lt;div&gt;{t.timestamp}&lt;/div&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-4"&gt;&lt;span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${t.type === 'SALE' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}`}&gt;{t.type}&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-4 font-medium text-xs"&gt;{t.product}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-4 font-black"&gt;{t.qty}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-4 text-[11px] text-slate-500"&gt;{t.from} ➔ {t.to}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;td className="px-6 py-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;button onClick={() =&gt; handleDelete(t.id)} className="p-2 text-red-400 hover:text-red-600 opacity-0 group-hover:opacity-100"&gt;&lt;Icon name="trash-2" size={16} /&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>{transactions.length === 0 &amp;&amp; &lt;tr&gt;&lt;td colSpan="6" className="px-6 py-10 text-center text-slate-400 italic"&gt;Data kosong...&lt;/td&gt;&lt;/tr&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
